@@ -84,8 +84,8 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in = 5,
-        gaps_out = {{ if $laptop }}5{{ else }}10{{ end }},
+        gaps_in = 2,
+        gaps_out = {{ if $laptop }}3{{ else }}10{{ end }},
 
         border_size = 2,
         col = {
@@ -344,6 +344,26 @@ hl.window_rule({
 
     float  = false,
 })
+
+hl.window_rule({
+	name = "zathura-preview",
+	match = {
+		class = "^(org\\.pwmt\\.zathura)$",
+	},
+	float = false,
+})
+
+hl.on("window.open", function(w)
+	if w ~= nil and w.class == "org.pwmt.zathura" then
+		hl.dispatch(hl.dsp.window.move({ direction = "r" }))
+		hl.dispatch(hl.dsp.layout("splitratio 1.2 exact"))
+
+		hl.timer(function()
+			hl.dispatch(hl.dsp.send_shortcut({ mods = "", key = "s", window = "class:^(org\\.pwmt\\.zathura)$" }))
+			hl.dispatch(hl.dsp.focus({ direction = "l" }))
+		end, { timeout = 50, type = "oneshot" })
+	end
+end)
 {{- else }}
 
 -- WS1 (Dashboard)
