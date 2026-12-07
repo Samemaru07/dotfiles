@@ -329,22 +329,6 @@ hl.window_rule({
     center = true,
 })
 
-{{- if $laptop }}
-
-hl.window_rule({
-    name  = "zen-rule",
-    match = { class = "^zen$" },
-
-    float = false,
-})
-
-hl.window_rule({
-    name  = "ghostty-rule",
-    match = { class = "^com[.]mitchellh[.]ghostty$" },
-
-    float  = false,
-})
-
 hl.window_rule({
 	name = "zathura-preview",
 	match = {
@@ -364,6 +348,22 @@ hl.on("window.open", function(w)
 		end, { timeout = 50, type = "oneshot" })
 	end
 end)
+
+{{- if $laptop }}
+
+hl.window_rule({
+    name  = "zen-rule",
+    match = { class = "^zen$" },
+
+    float = false,
+})
+
+hl.window_rule({
+    name  = "ghostty-rule",
+    match = { class = "^com[.]mitchellh[.]ghostty$" },
+
+    float  = false,
+})
 {{- else }}
 
 -- WS1 (Dashboard)
