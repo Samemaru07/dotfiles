@@ -17,7 +17,7 @@ sudo pacman -S --needed --noconfirm {{ $packages | join " " }}
 {{ if not $isWSL }}
 yay -S --needed --noconfirm {{ $aurPackages | join " " }}
 
-xdg-user-dirs-update
+LC_ALL=C xdg-user-dirs-update --force
 mkdir -p ~/Pictures/Screenshots
 {{ end -}}
 {{ end -}}
