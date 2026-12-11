@@ -3,7 +3,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     background-color: transparent;
     border-radius: 5px;
@@ -31,8 +31,8 @@ tooltip label {
 .modules-left,
 .modules-center,
 .modules-right {
-    background-color: alpha(@background, 0.65);
-    border-radius: 10px;
+    background-color: alpha(@background, 0.75);
+    border-radius: 7px;
     padding: 0 4px;
 }
 
@@ -54,7 +54,7 @@ tooltip label {
 
 #workspaces button.active {
     color: @pink;
-    border: 2px solid @pink;
+    border: 1px solid @pink;
     padding: 0 8px;
     margin: 0 2px;
 }
@@ -103,7 +103,7 @@ tooltip label {
 #custom-skk {
     background-color: alpha(@select, 0.3);
     border-radius: 8px;
-    margin: 3px 2px;
+    margin: 1px 2px;
 }
 
 /* セパレータ */
@@ -116,7 +116,7 @@ tooltip label {
 /* コントロールパネルボタン */
 #custom-cc {
     color: @foreground;
-    margin: 3px 4px 3px 4px;
+    margin: 1px 4px;
     padding: 0 0 0 0;
     min-width: 30px;
     border-radius: 5px;
@@ -138,7 +138,7 @@ tooltip label {
 
 #bluetooth,
 #network {
-    font-size: 16px;
+    font-size: 14px;
     min-width: 40px;
     padding: 0;
     margin: 1px 0;
@@ -173,7 +173,7 @@ tooltip label {
 
 #custom-skk {
     color: @foreground;
-    padding-bottom: 2px;
+    padding-bottom: 0;
 }
 
 calendar {
