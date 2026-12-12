@@ -349,6 +349,13 @@ hl.on("window.open", function(w)
 	end
 end)
 
+hl.window_rule({
+    name  = "ghostty-rule",
+    match = { class = "^com[.]mitchellh[.]ghostty$" },
+
+    float  = false,
+})
+
 {{- if $laptop }}
 
 hl.window_rule({
@@ -358,12 +365,6 @@ hl.window_rule({
     float = false,
 })
 
-hl.window_rule({
-    name  = "ghostty-rule",
-    match = { class = "^com[.]mitchellh[.]ghostty$" },
-
-    float  = false,
-})
 {{- else }}
 
 -- WS1 (Dashboard)
@@ -407,15 +408,6 @@ hl.window_rule({
     move      = { 1100, 780 },
 })
 
--- WS2 (Terminal)
-hl.window_rule({
-    name  = "ws2-ghostty",
-    match = { class = "^com[.]mitchellh[.]ghostty$" },
-
-    workspace = "2 silent",
-    float     = false,
-})
-
 hl.window_rule({
     name  = "ws2-feh",
     match = { class = "^feh$" },
@@ -445,3 +437,17 @@ hl.window_rule({
     center    = true,
 })
 {{- end }}
+
+hl.window_rule({
+	name = "zen-pip",
+	match = {
+		initial_class = "^(zen)$",
+		initial_title = "^(ピクチャーインピクチャー|Picture-in-Picture)$",
+	},
+
+	float = true,
+	pin = true,
+	keep_aspect_ratio = true,
+	size = { 640, 360 },
+	move = { "100%-w-20", "100%-h-20" },
+})
