@@ -3,7 +3,7 @@
 
 * {
     font-family: "JetBrainsMono Nerd Font";
-    font-size: 13px;
+    font-size: {{- if eq .chezmoi.hostname "arch-laptop" }}13px{{- else}}14px{{- end}};
     font-weight: bold;
     background-color: transparent;
     border-radius: 5px;
