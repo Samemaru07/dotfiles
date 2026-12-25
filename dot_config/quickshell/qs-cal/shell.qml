@@ -67,8 +67,7 @@ ShellRoot {
 
     // メディア: 再生中のプレイヤーを優先し、なければ最初のプレイヤーを使う
     property var player: pickPlayer()
-    readonly property real progress: (player !== null && player.length > 0)
-        ? Math.min(1, Math.max(0, player.position / player.length)) : 0
+    readonly property real progress: (player !== null && player.length > 0) ? Math.min(1, Math.max(0, player.position / player.length)) : 0
 
     readonly property var dow: ["月", "火", "水", "木", "金", "土", "日"]
     readonly property var dowFull: ["日", "月", "火", "水", "木", "金", "土"]
@@ -152,8 +151,14 @@ ShellRoot {
     function shiftMonth(d) {
         var m = viewMonth + d;
         var y = viewYear;
-        if (m < 0) { m = 11; y -= 1; }
-        if (m > 11) { m = 0; y += 1; }
+        if (m < 0) {
+            m = 11;
+            y -= 1;
+        }
+        if (m > 11) {
+            m = 0;
+            y += 1;
+        }
         viewMonth = m;
         viewYear = y;
     }
@@ -176,15 +181,24 @@ ShellRoot {
         var m;
         while ((m = re.exec(t)) !== null)
             c[m[1]] = m[2];
-        if (c.background) pBackground = c.background;
-        if (c.foreground) pForeground = c.foreground;
-        if (c.select) pSelect = c.select;
-        if (c.pink) pPink = c.pink;
-        if (c.red) pRed = c.red;
-        if (c.orange) pOrange = c.orange;
-        if (c.blue) pBlue = c.blue;
-        if (c.purple) pPurple = c.purple;
-        if (c.green) pGreen = c.green;
+        if (c.background)
+            pBackground = c.background;
+        if (c.foreground)
+            pForeground = c.foreground;
+        if (c.select)
+            pSelect = c.select;
+        if (c.pink)
+            pPink = c.pink;
+        if (c.red)
+            pRed = c.red;
+        if (c.orange)
+            pOrange = c.orange;
+        if (c.blue)
+            pBlue = c.blue;
+        if (c.purple)
+            pPurple = c.purple;
+        if (c.green)
+            pGreen = c.green;
     }
 
     function parseEvents(t) {
@@ -196,7 +210,10 @@ ShellRoot {
                 continue;
             var p = l.split("\t");
             var time = p[0].trim() === "" ? "終日" : p[0].trim();
-            out.push({ time: time, title: p.length > 1 ? p[1] : p[0] });
+            out.push({
+                time: time,
+                title: p.length > 1 ? p[1] : p[0]
+            });
         }
         events = out;
     }
@@ -228,8 +245,7 @@ ShellRoot {
 
     Process {
         id: evProc
-        command: ["khal", "list", "--day-format", "", "--format", "{start-time}\t{title}",
-                  Qt.formatDate(root.selected, "yyyy/MM/dd"), "1d"]
+        command: ["khal", "list", "--day-format", "", "--format", "{start-time}\t{title}", Qt.formatDate(root.selected, "yyyy/MM/dd"), "1d"]
         stdout: StdioCollector {
             onStreamFinished: root.parseEvents(text)
         }
@@ -237,14 +253,7 @@ ShellRoot {
 
     Process {
         id: statusProc
-        command: ["sh", "-c",
-            "t=''; for h in /sys/class/hwmon/hwmon*; do n=$(cat $h/name); "
-            + "if [ \"$n\" = k10temp ] || [ \"$n\" = coretemp ]; then "
-            + "t=$(( $(cat $h/temp1_input) / 1000 )); break; fi; done; echo \"$t\"; "
-            + "awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf \"%d %.1f %.1f\\n\", "
-            + "(t-a)*100/t, (t-a)/1048576, t/1048576}' /proc/meminfo; "
-            + "df -B1 --output=pcent,used,size / | awk 'NR==2{printf \"%d %.0f %.0f\\n\", "
-            + "$1, $2/1073741824, $3/1073741824}'"]
+        command: ["sh", "-c", "t=''; for h in /sys/class/hwmon/hwmon*; do n=$(cat $h/name); " + "if [ \"$n\" = k10temp ] || [ \"$n\" = coretemp ]; then " + "t=$(( $(cat $h/temp1_input) / 1000 )); break; fi; done; echo \"$t\"; " + "awk '/MemTotal/{t=$2} /MemAvailable/{a=$2} END{printf \"%d %.1f %.1f\\n\", " + "(t-a)*100/t, (t-a)/1048576, t/1048576}' /proc/meminfo; " + "df -B1 --output=pcent,used,size / | awk 'NR==2{printf \"%d %.0f %.0f\\n\", " + "$1, $2/1073741824, $3/1073741824}'"]
         stdout: StdioCollector {
             onStreamFinished: root.parseStatus(text)
         }
@@ -396,20 +405,13 @@ ShellRoot {
                                 id: cell
                                 property int dayNum: index - root.firstOffset + 1
                                 property bool valid: dayNum >= 1 && dayNum <= root.daysInMonth
-                                property bool isSel: valid
-                                    && root.selected.getFullYear() === root.viewYear
-                                    && root.selected.getMonth() === root.viewMonth
-                                    && root.selected.getDate() === dayNum
-                                property bool isToday: valid
-                                    && root.today.getFullYear() === root.viewYear
-                                    && root.today.getMonth() === root.viewMonth
-                                    && root.today.getDate() === dayNum
+                                property bool isSel: valid && root.selected.getFullYear() === root.viewYear && root.selected.getMonth() === root.viewMonth && root.selected.getDate() === dayNum
+                                property bool isToday: valid && root.today.getFullYear() === root.viewYear && root.today.getMonth() === root.viewMonth && root.today.getDate() === dayNum
 
                                 Layout.preferredWidth: 32
                                 Layout.preferredHeight: 32
                                 radius: 8
-                                color: isSel ? root.cAccent
-                                       : (cellMa.containsMouse && valid ? root.cHover : "transparent")
+                                color: isSel ? root.cAccent : (cellMa.containsMouse && valid ? root.cHover : "transparent")
                                 border.width: isToday && !isSel ? 1 : 0
                                 border.color: root.cAccent
 
@@ -433,7 +435,9 @@ ShellRoot {
                     }
 
                     // 余白 (写真カードを下端に寄せる)
-                    Item { Layout.fillHeight: true }
+                    Item {
+                        Layout.fillHeight: true
+                    }
 
                     // 写真ウィジェット (角丸にクロップして表示)
                     Rectangle {
@@ -491,14 +495,46 @@ ShellRoot {
 
                             // アートワーク
                             Item {
+                                id: artBox
                                 Layout.alignment: Qt.AlignVCenter
                                 Layout.preferredWidth: Math.min(parent.height, 120)
                                 Layout.preferredHeight: Math.min(parent.height, 120)
 
+                                // Qt の HTTP 通信を避けるため、http(s) の画像は curl で保存してから読み込む
+                                property string artUrl: root.player !== null ? root.player.trackArtUrl : ""
+                                property string artLocal: ""
+                                property string pendingPath: ""
+
+                                function updateArt() {
+                                    var u = artBox.artUrl;
+                                    if (u === "") {
+                                        artBox.artLocal = "";
+                                    } else if (u.startsWith("http://") || u.startsWith("https://")) {
+                                        var p = "/tmp/qs-cal-art-" + Qt.md5(u) + ".img";
+                                        artBox.pendingPath = p;
+                                        artFetch.running = false;
+                                        artFetch.command = ["sh", "-c", "[ -s \"$2\" ] || curl -sfL --max-time 10 -o \"$2\" \"$1\"", "sh", u, p];
+                                        artFetch.running = true;
+                                    } else {
+                                        artBox.artLocal = u;
+                                    }
+                                }
+
+                                onArtUrlChanged: updateArt()
+                                Component.onCompleted: updateArt()
+
+                                Process {
+                                    id: artFetch
+                                    onExited: (exitCode, exitStatus) => {
+                                        if (exitCode === 0)
+                                            artBox.artLocal = "file://" + artBox.pendingPath;
+                                    }
+                                }
+
                                 Image {
                                     id: artImg
                                     anchors.fill: parent
-                                    source: root.player !== null ? root.player.trackArtUrl : ""
+                                    source: artBox.artLocal
                                     fillMode: Image.PreserveAspectCrop
                                     asynchronous: true
                                     visible: false
@@ -565,8 +601,7 @@ ShellRoot {
 
                                 Text {
                                     Layout.fillWidth: true
-                                    text: root.player !== null && root.player.trackTitle !== ""
-                                          ? root.player.trackTitle : "再生中のメディアなし"
+                                    text: root.player !== null && root.player.trackTitle !== "" ? root.player.trackTitle : "再生中のメディアなし"
                                     color: root.cFg
                                     elide: Text.ElideRight
                                     font.family: root.fontFamily
@@ -591,7 +626,9 @@ ShellRoot {
                                     font.pixelSize: 12
                                 }
 
-                                Item { Layout.fillHeight: true }
+                                Item {
+                                    Layout.fillHeight: true
+                                }
 
                                 // 前へ / 再生・停止 / 次へ (図形で描画)
                                 RowLayout {
@@ -678,7 +715,9 @@ ShellRoot {
                                     }
                                 }
 
-                                Item { Layout.fillHeight: true }
+                                Item {
+                                    Layout.fillHeight: true
+                                }
 
                                 // シークバー (クリックでシーク)
                                 Item {
@@ -719,10 +758,11 @@ ShellRoot {
                                         font.family: root.fontFamily
                                         font.pixelSize: 10
                                     }
-                                    Item { Layout.fillWidth: true }
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
                                     Text {
-                                        text: (root.player !== null && root.player.length > 0)
-                                              ? "-" + root.fmt(root.player.length - root.player.position) : "--:--"
+                                        text: (root.player !== null && root.player.length > 0) ? "-" + root.fmt(root.player.length - root.player.position) : "--:--"
                                         color: root.cDim
                                         font.family: root.fontFamily
                                         font.pixelSize: 10
@@ -758,15 +798,16 @@ ShellRoot {
                                 }
 
                                 Text {
-                                    text: (root.selected.getMonth() + 1) + "/" + root.selected.getDate()
-                                          + "(" + root.dowFull[root.selected.getDay()] + ") の予定"
+                                    text: (root.selected.getMonth() + 1) + "/" + root.selected.getDate() + "(" + root.dowFull[root.selected.getDay()] + ") の予定"
                                     color: root.cFg
                                     font.family: root.fontFamily
                                     font.pixelSize: 14
                                     font.bold: true
                                 }
 
-                                Item { Layout.fillWidth: true }
+                                Item {
+                                    Layout.fillWidth: true
+                                }
 
                                 Text {
                                     visible: root.events.length > 3
@@ -810,7 +851,9 @@ ShellRoot {
                                 }
                             }
 
-                            Item { Layout.fillHeight: true }
+                            Item {
+                                Layout.fillHeight: true
+                            }
                         }
                     }
 

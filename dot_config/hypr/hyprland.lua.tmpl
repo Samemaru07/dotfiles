@@ -43,7 +43,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
     hl.exec_cmd("waybar")
     hl.exec_cmd("quickshell -c qs-hyprview")
-    hl.exec_cmd("quickshell -c qs-cal")
+	hl.exec_cmd("sh -c 'until quickshell -c qs-cal; do sleep 2; done'")
     hl.exec_cmd("quickshell -c qs-notif")
 {{- if not $laptop }}
     hl.exec_cmd("hyprctl setcursor FernCursor 24")
